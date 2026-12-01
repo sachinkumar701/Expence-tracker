@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Monthly Expenses | ExpenseFlow</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>ExpenseFlow</h2>
+        </div>
+
+        <nav class="nav-menu">
+
+            <a href="index.html" class="nav-link">
+                Dashboard
+            </a>
+
+            <a href="index.html#transaction-section" class="nav-link">
+                Transactions
+            </a>
+
+            <a href="index.html#add-section" class="nav-link">
+                Add Transaction
+            </a>
+
+            <a href="monthly.html" class="nav-link active">
+                Monthly Expenses
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            Manage your money smarter.
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="top-header">
+            <div>
+                <h1>Monthly Expenses</h1>
+                <p>Track your income and spending month by month.</p>
+            </div>
+        </header>
+
+
+        <!-- Month Selector -->
+        <div class="month-selector">
+
+            <label for="monthFilter">Select Month:</label>
+
+            <input type="month" id="monthFilter">
+
+        </div>
+
+
+        <!-- Monthly Summary -->
+        <section class="summary">
+
+            <div class="card income-card">
+                <h3>Monthly Income</h3>
+                <h2 id="monthlyIncome">₹0</h2>
+            </div>
+
+            <div class="card expense-card">
+                <h3>Monthly Expenses</h3>
+                <h2 id="monthlyExpense">₹0</h2>
+            </div>
+
+            <div class="card balance-card">
+                <h3>Monthly Balance</h3>
+                <h2 id="monthlyBalance">₹0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- Monthly Transactions -->
+        <section class="panel">
+
+            <h3>Monthly Transactions</h3>
+
+            <ul id="monthlyTransactionList"></ul>
+
+            <p id="monthlyEmptyMessage" class="empty-message">
+                No transactions for this month.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="monthly.js"></script>
+
+</body>
+</html>

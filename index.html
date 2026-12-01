@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ExpenseFlow - Expense Tracker</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS connection -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">₹</span>
+                <h2>ExpenseFlow</h2>
+            </div>
+
+            <p class="menu-heading">MENU</p>
+
+            <nav>
+                <a href="#" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#transaction-section" class="nav-link">
+                    <span>⇄</span> Transactions
+                </a>
+
+                <a href="#add-section" class="nav-link">
+                    <span>＋</span> Add Transaction
+                </a>
+
+                <a href="monthly.html" class="nav-link">
+                    <span>▦</span> Monthly Expenses
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Personal Finance Manager</p>
+                <span>Manage your money smarter.</span>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="top-header">
+
+                <div>
+                    <p class="welcome-text">WELCOME BACK</p>
+                    <h1>Dashboard</h1>
+                    <p class="subtitle">
+                        Here's an overview of your finances.
+                    </p>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-icon">U</div>
+                    <span>My Account</span>
+                </div>
+
+            </header>
+
+
+            <!-- SUMMARY CARDS -->
+            <section class="summary">
+
+                <div class="card balance-card">
+                    <div class="card-top">
+                        <span>Total Balance</span>
+                        <span class="card-icon">₹</span>
+                    </div>
+
+                    <h2 id="balance">₹0.00</h2>
+                    <p>Your available balance</p>
+                </div>
+
+
+                <div class="card income-card">
+                    <div class="card-top">
+                        <span>Total Income</span>
+                        <span class="card-icon">↗</span>
+                    </div>
+
+                    <h2 id="income">₹0.00</h2>
+                    <p>Money received</p>
+                </div>
+
+
+                <div class="card expense-card">
+                    <div class="card-top">
+                        <span>Total Expenses</span>
+                        <span class="card-icon">↘</span>
+                    </div>
+
+                    <h2 id="expense">₹0.00</h2>
+                    <p>Money spent</p>
+                </div>
+
+            </section>
+
+
+            <!-- CONTENT GRID -->
+            <section class="content-grid">
+
+                <!-- ADD TRANSACTION -->
+                <div class="panel" id="add-section">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Add Transaction</h2>
+                            <p>Record your income or expenses.</p>
+                        </div>
+                    </div>
+
+                    <form id="transactionForm">
+
+                       
+
+
+                        <!-- Transaction Category -->
+                        <label for="category">
+                            Transaction Category
+                        </label>
+
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+
+                            <optgroup label="Expense Categories">
+                                <option value="Food">Food</option>
+                                <option value="Groceries">Groceries</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Rent">Rent</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Education">Education</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Other">Other</option>
+                            </optgroup>
+
+                            <optgroup label="Income Categories">
+                                <option value="Salary">Salary</option>
+                                <option value="Business">Business</option>
+                                <option value="Freelancing">Freelancing</option>
+                                <option value="Investment Returns">Investment Returns</option>
+                                <option value="Other Income">Other Income</option>
+                            </optgroup>
+                        </select>
+
+
+                        <!-- Amount -->
+                        <label for="amount">
+                            Amount (₹)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="Enter amount"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+
+
+                        <!-- Transaction Date -->
+                        <label for="transactionDate">
+                            Transaction Date
+                        </label>
+
+                        <input
+                            type="datetime-local"
+                            id="transactionDate"
+                            required
+                        >
+
+
+                        <!-- Transaction Type -->
+                        <label for="type">
+                            Transaction Type
+                        </label>
+
+                        <select id="type" required>
+                            <option value="income">Income</option>
+                            <option value="expense" selected>Expense</option>
+                        </select>
+
+
+                        <!-- Submit Button -->
+                        <button type="submit" id="submitButton">
+                            Add Transaction
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- TRANSACTION HISTORY -->
+                <div class="panel" id="transaction-section">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Recent Transactions</h2>
+                            <p>Your latest financial activities.</p>
+                        </div>
+
+                        <span class="history-label">History</span>
+                    </div>
+
+                    <ul id="transactionList">
+                        <!-- JavaScript will add transactions here -->
+                    </ul>
+
+                    <p id="emptyMessage" class="empty-message">
+                        No transactions yet. Add your first transaction!
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript connection -->
+    <script src="script.js"></script>
+
+</body>
+</html>
